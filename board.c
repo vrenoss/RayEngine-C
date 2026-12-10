@@ -1,0 +1,110 @@
+#include "test.h"
+#include <stdlib.h>
+#include <unistd.h>
+
+t_board  *create_board(size_t h, size_t w)
+{
+	size_t	i = 0;
+	t_board *board = malloc(sizeof(t_board));
+	
+	if (!board)
+		return(NULL);
+	
+	board->height = h;
+	board->width = w;
+	board->nb_objs = 0;
+	board->player = create_player(3, 3, 1 ,1);
+	board->board = calloc(h, sizeof(char *));
+	if (!board->board)
+		return (NULL);
+	while (i < h)
+	{
+		board->board[i] = calloc(w, sizeof(char));
+		if (!board->board[i])
+		{
+			while (i)
+			{
+				i--;
+				free(board->board[i]);
+			}
+			free(board->board);
+			return (NULL);
+		}
+		i++;
+	}
+	board->objs = calloc(10, sizeof(t_obj *));
+	return (board);
+}
+
+void dislay_board(t_board *board)
+{
+	char	*screen = calloc((board->width + 1) * board->height + 1, sizeof(char));
+	size_t	i = 0;
+	size_t	x = 0;
+	size_t	y = 0;
+	
+	if (!screen)
+		return ;
+	while(y < board->height)
+	{
+		x = 0;
+		while(x < board->width)
+		{
+			screen[i] = board->board[x][y];
+			x++;
+			i++;
+		}
+		screen[i] = '\n';
+		i++;
+		y++;
+	}
+	write(1, screen, (board->width + 1) * board->height);
+}
+
+void	update_board(t_board *board)
+{
+	char	empty = ' ';
+	char	char_player = 'o';
+	char	not_empty = '#';
+	size_t	x = 0;
+	size_t	y = 0;
+	size_t	i;
+
+	while(y < board->height)
+	{
+		x = 0;
+		while(x < board->width)
+		{
+			i = 0;
+			while(i < board->nb_objs)
+			{
+				if (in_obj(x, y, board->objs[i]))
+				{
+					board->board[x][y] = not_empty;
+					break;
+				}
+				else
+					board->board[x][y] = empty;	
+				i++;
+			}
+			x++;
+		}
+		y++;
+	}
+	y = 0;
+	while(y < board->player->height)
+	{
+		x = 0;
+		while(x < board->player->width)
+		{
+			board->board[x + board->player->x][y + board->player->y] = char_player;
+			x++;
+		}
+		y++;
+	}
+}
+
+void clear_board()
+{
+	write(1,"\033[H\033[3J", 8);
+}
