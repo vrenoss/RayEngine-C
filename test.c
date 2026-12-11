@@ -8,39 +8,38 @@ int main(void)
     int key;
     int border = 5;
     struct timespec start;
-    t_board *board = create_board(300, 300);
+	t_board *board = create_board(150, 150);
 
-    if (!board)
-        return (1);
+	if (!board)
+		return (1);
 
-    add_obj(board, create_obj(0, 0, 300, border, 'X'));
-    add_obj(board, create_obj(0, 295, 300, border, 'X'));
-    add_obj(board, create_obj(0, 0, border, 300, 'X'));
-    add_obj(board, create_obj(295, 0, border, 300, 'X'));
+	add_obj(board, create_obj(0, 0, 150, border, 'X'));
+	add_obj(board, create_obj(0, 145, 150, border, 'X'));
+	add_obj(board, create_obj(0, 0, border, 150, 'X'));
+	add_obj(board, create_obj(145, 0, border, 150, 'X'));
 
-    add_obj(board, create_obj(40, 30, 5, 80, 'X'));
-    add_obj(board, create_obj(40, 110, 70, 5, 'X'));
-    add_obj(board, create_obj(105, 30, 5, 85, 'X'));
+	add_obj(board, create_obj(5, 25, 115, 5, 'X'));
+	add_obj(board, create_obj(30, 50, 115, 5, 'X'));
+	add_obj(board, create_obj(5, 75, 115, 5, 'X'));
+	add_obj(board, create_obj(30, 100, 115, 5, 'X'));
+	add_obj(board, create_obj(5, 125, 115, 5, 'X'));
 
-    add_obj(board, create_obj(150, 20, 5, 100, 'X'));
-    add_obj(board, create_obj(150, 115, 80, 5, 'X'));
-    add_obj(board, create_obj(225, 40, 5, 80, 'X'));
+	add_obj(board, create_obj(90, 5, 5, 12, 'X'));
+	add_obj(board, create_obj(50, 30, 5, 12, 'X'));
+	add_obj(board, create_obj(100, 38, 5, 12, 'X'));
+	add_obj(board, create_obj(60, 63, 5, 12, 'X'));
+	add_obj(board, create_obj(110, 55, 5, 12, 'X'));
+	add_obj(board, create_obj(45, 88, 5, 12, 'X'));
+	add_obj(board, create_obj(95, 80, 5, 12, 'X'));
+	add_obj(board, create_obj(70, 113, 5, 12, 'X'));
+	add_obj(board, create_obj(40, 130, 5, 10, 'X'));
 
-    add_obj(board, create_obj(30, 160, 80, 5, 'X'));
-    add_obj(board, create_obj(105, 160, 5, 80, 'X'));
-
-    add_obj(board, create_obj(140, 160, 5, 100, 'X'));
-    add_obj(board, create_obj(140, 200, 80, 5, 'X'));
-
-    add_obj(board, create_obj(240, 150, 5, 100, 'X'));
-    add_obj(board, create_obj(190, 245, 55, 5, 'X'));
-
-    add_obj(board, create_obj(65, 50, 15, 15, 'D'));
-    add_obj(board, create_obj(175, 65, 20, 20, 'D'));
-    add_obj(board, create_obj(55, 205, 20, 20, 'D'));
-    add_obj(board, create_obj(180, 225, 15, 15, 'D'));
-    add_obj(board, create_obj(260, 70, 15, 15, 'D'));
-    add_obj(board, create_obj(260, 180, 15, 15, 'D'));
+	add_obj(board, create_obj(30, 10, 10, 10, 'D'));
+	add_obj(board, create_obj(110, 33, 10, 10, 'D'));
+	add_obj(board, create_obj(15, 58, 10, 10, 'D'));
+	add_obj(board, create_obj(80, 83, 10, 10, 'D'));
+	add_obj(board, create_obj(120, 108, 10, 10, 'D'));
+	add_obj(board, create_obj(100, 133, 10, 10, 'D'));
 
 	while(1)
 	{
@@ -52,7 +51,7 @@ int main(void)
 		clear_board();
 		update_board(board);
 		//dislay_board(board);
-		display_raycast(board, 150, 80);
+		display_raycast(board, 200, 100);
 		frame_limit(start);
 	}
 	return (0);

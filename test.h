@@ -52,6 +52,6 @@ void	display_raycast(t_board *board, size_t nb_ray, double fov);
 int	get_key(void);
 
 #define DEG_TO_RAD (M_PI / 180.0)
-#define MAX_DIST 50
+#define MAX_DIST 100
 
 # endif
