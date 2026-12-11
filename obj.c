@@ -1,7 +1,7 @@
 #include "test.h"
 #include <stdlib.h>
 
-t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w)
+t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w, char texture)
 {
 	t_obj *obj = malloc(sizeof(t_obj));
 	
@@ -11,6 +11,7 @@ t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w)
 	obj->y = y;
 	obj->height = h;
 	obj->width = w;
+	obj->texture = texture;
 	return (obj);
 }
 

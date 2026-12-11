@@ -13,7 +13,7 @@ t_board  *create_board(size_t h, size_t w)
 	board->height = h;
 	board->width = w;
 	board->nb_objs = 0;
-	board->player = create_player(3, 3, 1 ,1);
+	board->player = create_player(20, 20, 3 ,3, 1);
 	board->board = calloc(h, sizeof(char *));
 	if (!board->board)
 		return (NULL);
@@ -65,7 +65,6 @@ void	update_board(t_board *board)
 {
 	char	empty = ' ';
 	char	char_player = 'o';
-	char	not_empty = '#';
 	size_t	x = 0;
 	size_t	y = 0;
 	size_t	i;
@@ -80,7 +79,7 @@ void	update_board(t_board *board)
 			{
 				if (in_obj(x, y, board->objs[i]))
 				{
-					board->board[x][y] = not_empty;
+					board->board[x][y] = board->objs[i]->texture;
 					break;
 				}
 				else
@@ -97,7 +96,7 @@ void	update_board(t_board *board)
 		x = 0;
 		while(x < board->player->width)
 		{
-			board->board[x + board->player->x][y + board->player->y] = char_player;
+			board->board[(int)x + (int)board->player->x][(int)y + (int)board->player->y] = char_player;
 			x++;
 		}
 		y++;
