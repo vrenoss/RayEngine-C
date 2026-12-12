@@ -24,7 +24,7 @@ int	in_obj(size_t x, size_t y, t_obj *obj)
 
 void	add_obj(t_board *board, t_obj *obj)
 {
-	if (!obj || board->nb_objs >= 10)
+	if (!obj || board->nb_objs >= MAX_OBJ)
 		return ;
 	board->objs[board->nb_objs] = obj;
 	board->nb_objs++;

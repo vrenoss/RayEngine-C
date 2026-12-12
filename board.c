@@ -32,7 +32,7 @@ t_board  *create_board(size_t h, size_t w)
 		}
 		i++;
 	}
-	board->objs = calloc(10, sizeof(t_obj *));
+	board->objs = calloc(MAX_OBJ, sizeof(t_obj *));
 	return (board);
 }
 

@@ -2,6 +2,7 @@
 # define TEST_H
 
 #include <stddef.h>
+#include "raycast.h"
 #include <math.h>
 
 typedef struct s_obj
@@ -46,12 +47,14 @@ t_board 	*create_board(size_t h, size_t w);
 t_player	*create_player(double y, double x, size_t h, size_t w, double speed);
 void		player_movement(t_board *board, int key);
 
-double	raycast(t_board *board, double angle);
+t_ray	*raycast(t_board *board, double angle);
 void	display_raycast(t_board *board, size_t nb_ray, double fov);
 
 int	get_key(void);
 
 #define DEG_TO_RAD (M_PI / 180.0)
-#define MAX_DIST 100
+#define MAX_DIST 150
+#define SCREEN_SIZE 10
+#define MAX_OBJ 150
 
 # endif
