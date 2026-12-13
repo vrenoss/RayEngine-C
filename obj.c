@@ -1,7 +1,7 @@
 #include "test.h"
 #include <stdlib.h>
 
-t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w, char texture)
+t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w, char c, char *color, t_texture *texture)
 {
 	t_obj *obj = malloc(sizeof(t_obj));
 	
@@ -11,15 +11,17 @@ t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w, char texture)
 	obj->y = y;
 	obj->height = h;
 	obj->width = w;
+	obj->c = c;
+	obj->color = color;
 	obj->texture = texture;
 	return (obj);
 }
 
-int	in_obj(size_t x, size_t y, t_obj *obj)
+t_obj	*in_obj(size_t x, size_t y, t_obj *obj)
 {
 	if ((x >= obj->x) && (x <= obj->x + obj->width - 1) && (y >= obj->y) && (y <= obj->y + obj->height - 1))
-		return (1);
-	return (0);
+		return (obj);
+	return (NULL);
 }
 
 void	add_obj(t_board *board, t_obj *obj)

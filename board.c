@@ -13,7 +13,7 @@ t_board  *create_board(size_t h, size_t w)
 	board->height = h;
 	board->width = w;
 	board->nb_objs = 0;
-	board->player = create_player(20, 20, 3 ,3, 1);
+	board->player = create_player(29, 29, 2 ,2, 0.33);
 	board->board = calloc(h, sizeof(char *));
 	if (!board->board)
 		return (NULL);
@@ -79,7 +79,7 @@ void	update_board(t_board *board)
 			{
 				if (in_obj(x, y, board->objs[i]))
 				{
-					board->board[x][y] = board->objs[i]->texture;
+					board->board[x][y] = board->objs[i]->c;
 					break;
 				}
 				else
@@ -103,7 +103,7 @@ void	update_board(t_board *board)
 	}
 }
 
-void clear_board()
+void    clear_board(void)
 {
-	write(1,"\033[H\033[3J", 8);
+    write(1, "\033[H\033[3J", 7);
 }

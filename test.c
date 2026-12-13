@@ -2,78 +2,59 @@
 #include "frame_limiter.h"
 #include <unistd.h>
 #include <stdio.h>
-
+#include <stdlib.h>
+ 
 int main(void)
 {
     int key;
     int border = 5;
     struct timespec start;
-	t_board *board = create_board(150, 150);
+    t_board *board = create_board(50, 50);
+	
+	t_texture *t1 = malloc(sizeof(t_texture));
 
-	if (!board)
-		return (1);
+	t1->texture = malloc(4 * sizeof(char **));
 
-	// Bordures extérieures
-	add_obj(board, create_obj(0, 0, 150, 5, 'X'));
-	add_obj(board, create_obj(0, 145, 150, 5, 'X'));
-	add_obj(board, create_obj(0, 0, 5, 150, 'X'));
-	add_obj(board, create_obj(145, 0, 5, 150, 'X'));
+	t1->texture[0] = malloc(4 * sizeof(char *));
+	t1->texture[1] = malloc(4 * sizeof(char *));
+	t1->texture[2] = malloc(4 * sizeof(char *));
+	t1->texture[3] = malloc(4 * sizeof(char *));
 
-	// Grande pièce en haut à gauche
-	add_obj(board, create_obj(15, 15, 45, 5, 'X'));
-	add_obj(board, create_obj(15, 15, 5, 35, 'X'));
-	add_obj(board, create_obj(55, 15, 5, 25, 'X'));
-	add_obj(board, create_obj(15, 45, 25, 5, 'X'));
+	// Ligne 0
+	t1->texture[0][0] = "\033[38;2;201;185;088m";
+	t1->texture[0][1] = "\033[38;2;190;000;078m";
+	t1->texture[0][2] = "\033[38;2;201;185;088m";
+	t1->texture[0][3] = "\033[38;2;212;197;104m";
 
-	// Couloir horizontal supérieur
-	add_obj(board, create_obj(75, 15, 55, 5, 'X'));
-	add_obj(board, create_obj(75, 15, 5, 35, 'X'));
-	add_obj(board, create_obj(125, 15, 5, 35, 'X'));
+	// Ligne 1
+	t1->texture[1][0] = "\033[38;2;190;000;078m";
+	t1->texture[1][1] = "\033[38;2;201;185;088m";
+	t1->texture[1][2] = "\033[38;2;212;197;104m";
+	t1->texture[1][3] = "\033[38;2;201;185;088m";
 
-	// Obstacles isolés
-	add_obj(board, create_obj(75, 35, 15, 5, 'X'));
-	add_obj(board, create_obj(105, 35, 5, 15, 'X'));
-	add_obj(board, create_obj(120, 55, 15, 5, 'X'));
+	// Ligne 2
+	t1->texture[2][0] = "\033[38;2;201;185;088m";
+	t1->texture[2][1] = "\033[38;2;212;197;104m";
+	t1->texture[2][2] = "\033[38;2;201;185;088m";
+	t1->texture[2][3] = "\033[38;2;190;000;078m";
 
-	// Zone centrale : labyrinthe
-	add_obj(board, create_obj(15, 65, 50, 5, 'X'));
-	add_obj(board, create_obj(15, 65, 5, 35, 'X'));
-	add_obj(board, create_obj(35, 85, 5, 30, 'X'));
-	add_obj(board, create_obj(55, 65, 5, 35, 'X'));
-	add_obj(board, create_obj(15, 110, 45, 5, 'X'));
+	// Ligne 3
+	t1->texture[3][0] = "\033[38;2;212;197;104m";
+	t1->texture[3][1] = "\033[38;2;201;185;088m";
+	t1->texture[3][2] = "\033[38;2;190;000;078m";
+	t1->texture[3][3] = "\033[38;2;201;185;088m";
 
-	// Murs centraux
-	add_obj(board, create_obj(75, 65, 5, 45, 'X'));
-	add_obj(board, create_obj(95, 55, 5, 40, 'X'));
-	add_obj(board, create_obj(115, 70, 5, 45, 'X'));
-	add_obj(board, create_obj(75, 105, 45, 5, 'X'));
-
-	// Partie basse gauche
-	add_obj(board, create_obj(15, 125, 25, 5, 'X'));
-	add_obj(board, create_obj(50, 125, 5, 15, 'X'));
-	add_obj(board, create_obj(65, 125, 35, 5, 'X'));
-
-	// Partie basse droite
-	add_obj(board, create_obj(85, 125, 5, 15, 'X'));
-	add_obj(board, create_obj(105, 125, 30, 5, 'X'));
-	add_obj(board, create_obj(130, 95, 5, 35, 'X'));
-
-	// Obstacles de différentes tailles
-	add_obj(board, create_obj(20, 25, 8, 8, 'D'));
-	add_obj(board, create_obj(40, 35, 5, 5, 'D'));
-	add_obj(board, create_obj(85, 25, 10, 10, 'D'));
-	add_obj(board, create_obj(115, 25, 5, 12, 'D'));
-
-	add_obj(board, create_obj(25, 75, 8, 15, 'D'));
-	add_obj(board, create_obj(45, 95, 8, 8, 'D'));
-	add_obj(board, create_obj(85, 75, 5, 15, 'D'));
-	add_obj(board, create_obj(105, 85, 8, 8, 'D'));
-
-	add_obj(board, create_obj(20, 125, 8, 8, 'D'));
-	add_obj(board, create_obj(65, 115, 10, 5, 'D'));
-	add_obj(board, create_obj(10, 10, 2, 2, 'D'));
-	add_obj(board, create_obj(95, 125, 5, 10, 'D'));
-	add_obj(board, create_obj(120, 115, 8, 8, 'D'));
+	t1->x = 4;
+	t1->y = 4;
+ 
+    if (!board)
+        return (1);
+ 
+    // Bordures
+    add_obj(board, create_obj(0, 0, 50, 1, 'X', "\033[38;2;201;185;088m", t1));
+    add_obj(board, create_obj(0, 49, 50, 1, 'X', "\033[38;2;201;185;088m", t1));
+    add_obj(board, create_obj(0, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
+    add_obj(board, create_obj(49, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
 
 	while(1)
 	{
@@ -85,7 +66,7 @@ int main(void)
 		clear_board();
 		update_board(board);
 		//dislay_board(board);
-		display_raycast(board, 600, 80);
+		display_raycast(board, 500, 120, 80);
 		frame_limit(start);
 	}
 	return (0);
