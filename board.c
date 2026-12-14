@@ -1,4 +1,5 @@
 #include "test.h"
+#include "obj.h"
 #include <stdlib.h>
 #include <unistd.h>
 

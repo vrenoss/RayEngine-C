@@ -1,4 +1,5 @@
 #include "test.h"
+#include "obj.h"
 #include "raycast.h"
 #include <unistd.h>
 #include <stdlib.h>
@@ -13,8 +14,7 @@ static t_ray *setup_default(void)
     ray->dist = 0;
     ray->charset = "@%#*+=-:. ";
     ray->charset_size = strlen(ray->charset);
-    ray->color = NULL;
-    ray->texture = NULL;
+    ray->obj = NULL;
     return (ray);
 }
 
@@ -40,8 +40,7 @@ t_ray *raycast(t_board *board, double angle)
         {
             if (in_obj((int)ray->x, (int)ray->y, board->objs[i]))
             {
-                ray->color = board->objs[i]->color;
-                ray->texture = board->objs[i]->texture;
+                ray->obj = board->objs[i];
                 return (ray);
             }
             i++;
@@ -53,10 +52,10 @@ t_ray *raycast(t_board *board, double angle)
 
 static int  texture_column(t_ray *ray, double angle)
 {
-    if ((int)(ray->x - cos(angle) * 0.1) != (int)ray->x)
-        return ((int)((ray->y - floor(ray->y)) * ray->texture->x));
-    return ((int)((ray->x - floor(ray->x)) * ray->texture->x));
-}
+    if (!in_obj((int)(ray->x - cos(angle) * 0.1), (int)ray->y, ray->obj))
+        return ((int)((ray->y - ray->obj->y) / ray->obj->height * ray->obj->texture->x));
+    return ((int)((ray->x - ray->obj->x) / ray->obj->width * ray->obj->texture->x));
+}	
 
 static int texture_row(size_t y, size_t screen_h, double half, size_t texture_h)
 {
@@ -105,8 +104,8 @@ void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double 
         if (half < 0)
             half = 0;
         c = ray->charset[(int)(ray->dist / MAX_DIST * (ray->charset_size))];
-        if (ray->color)
-            memcpy(rgb, ray->color, rgb_size - 1);
+        if (ray->obj && ray->obj->color)
+            memcpy(rgb, ray->obj->color, rgb_size - 1);
         else
             memcpy(rgb, "\033[38;2;255;255;255m", rgb_size - 1);
         rgb[19] = c;
@@ -114,8 +113,8 @@ void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double 
         while (y > 0)
         {
             y--;
-            if (ray->texture && half > 0 && (int)(ray->dist / MAX_DIST * 10) < 7)
-                memcpy(rgb, ray->texture->texture[texture_row(y, screen_size, half, ray->texture->y)][texture_column(ray, board->player->angle + ray_angle)], rgb_size - 1);
+            if (ray->obj && ray->obj->texture && half > 0 && (int)(ray->dist / MAX_DIST * 10) < TEXTURE_DIST)
+                memcpy(rgb, ray->obj->texture->texture[texture_row(y, screen_size, half, ray->obj->texture->y)][texture_column(ray, board->player->angle + ray_angle)], rgb_size - 1);
             if ((screen_size / 2 - y) <= half)
                 memcpy(buf + (y * row_len + i) * rgb_size, rgb, rgb_size);
             else
@@ -124,8 +123,8 @@ void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double 
         y = screen_size / 2;
         while (y < screen_size)
         {
-            if (ray->texture && half > 0 && (int)(ray->dist / MAX_DIST * 10) < 7)
-                memcpy(rgb, ray->texture->texture[texture_row(y, screen_size, half, ray->texture->y)][texture_column(ray, board->player->angle + ray_angle)], rgb_size - 1);
+            if (ray->obj && ray->obj->texture && half > 0 && (int)(ray->dist / MAX_DIST * 10) < TEXTURE_DIST)
+                memcpy(rgb, ray->obj->texture->texture[texture_row(y, screen_size, half, ray->obj->texture->y)][texture_column(ray, board->player->angle + ray_angle)], rgb_size - 1);
             if ((y - screen_size / 2 + 1) <= half)
                 memcpy(buf + (y * row_len + i) * rgb_size, rgb, rgb_size);
             else

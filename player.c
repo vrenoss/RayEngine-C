@@ -1,4 +1,5 @@
 #include "test.h"
+#include "obj.h"
 #include <stdlib.h>
 
 t_player *create_player(double y, double x, size_t h, size_t w, double speed)
@@ -12,7 +13,7 @@ t_player *create_player(double y, double x, size_t h, size_t w, double speed)
     player->height = h;
     player->width = w;
     player->speed = speed;
-    player->rot_speed = 0.1;
+    player->rot_speed = 0.05;
     player->angle = 0;
     return (player);
 }
