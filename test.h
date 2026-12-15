@@ -37,12 +37,12 @@ t_player	*create_player(double y, double x, size_t h, size_t w, double speed);
 void		player_movement(t_board *board, int key, double dt);
 
 t_ray	*raycast(t_board *board, double angle);
-size_t    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);
+void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);
 
 int		get_key(void);
 
 #define DEG_TO_RAD (M_PI / 180.0)
-#define MAX_DIST 75
+#define MAX_DIST 150
 #define SCREEN_SIZE 10
 #define MAX_OBJ 150
 

@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 static t_ray *setup_default(void)
 {
@@ -72,7 +73,40 @@ static int texture_row(size_t y, size_t screen_h, double half, size_t texture_h)
     return ((int)(pos * texture_h));
 }
 
-size_t    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov)
+static size_t   compress_256(char *buf, size_t len)
+{
+    size_t  r = 0;
+    size_t  w = 0;
+    int     last = -1;
+    int     cur;
+    char    *p;
+
+    while (r < len)
+    {
+        p = buf + r;
+        if (p[19] == '\n')
+        {
+            memcpy(buf + w, "\033[K\n", 4);
+            w += 4;
+        }
+        else
+        {
+            cur = 16 + 36 * (((p[7] - '0') * 100 + (p[8] - '0') * 10 + (p[9] - '0')) * 6 / 256)
+                     + 6 * (((p[11] - '0') * 100 + (p[12] - '0') * 10 + (p[13] - '0')) * 6 / 256)
+                     + (((p[15] - '0') * 100 + (p[16] - '0') * 10 + (p[17] - '0')) * 6 / 256);
+            if (p[19] != ' ' && cur != last)
+            {
+                last = cur;
+                w += snprintf(buf + w, 12, "\033[38;5;%dm", cur);
+            }
+            buf[w++] = p[19];
+        }
+        r += 20;
+    }
+    return (w);
+}
+
+void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov)
 {
     size_t  i = 0;
     double  angle = -fov / 2;
@@ -90,7 +124,7 @@ size_t    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , doubl
 
     buf = malloc(total * rgb_size);
     if (!buf)
-        return 1;
+        return ;
     y = 0;
     while (y < screen_size)
         memcpy(buf + (y++ * row_len + nb_ray) * rgb_size, "\033[38;2;255;255;255m\n", rgb_size);
@@ -146,34 +180,10 @@ size_t    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , doubl
 		free(ray);
 		i++;
 	}
-    size_t  r = 0;
-    size_t  w = 0;
-    char    last[19] = {0};
-	size_t lena = 0;	
-    while (r < total * rgb_size)
-    {
-        if (buf[r + 19] == '\n')
-        {
-            memcpy(buf + w, "\033[K\n", 4);
-            w += 4;
-            r += rgb_size;
-            continue ;
-        }
-        if (buf[r + 19] != ' ' && memcmp(last, buf + r, 19) != 0)
-        {
-            memcpy(last, buf + r, 19);
-            memmove(buf + w, buf + r, 19);
-            w += 19;
-        }
-        buf[w++] = buf[r + 19];
-        r += rgb_size;
-    }
-    if (w > 0 && buf[w - 1] == '\n')
-        w--;
+	size_t  w = compress_256(buf, total * rgb_size);
     write(1, "\033[H", 3);
     write(1, buf, w);
     write(1, "\033[J", 3);
 
     free(buf);
-	return(lena);
 }

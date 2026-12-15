@@ -20,13 +20,13 @@ int main(void)
 	t_texture *t1 = load_texture("textures/test3.tt");
 	t_texture *t2 = load_texture("textures/test.tt");
 	t_texture *t3 = load_texture("textures/torpi.tt");
-	t_texture *t4 = load_texture("textures/chef.tt");
+	t_texture *t4 = load_texture("textures/sahur.tt");
  
     if (!board)
         return (1);
  
     add_obj(board, create_obj(0, 0, 50, 1, 'X', "\033[38;2;201;185;088m", t1));
-    add_obj(board, create_obj(0, 49, 20, 10, 'X', "\033[38;2;201;185;088m", t2));
+    add_obj(board, create_obj(0, 49, 20, 10, 'X', "\033[38;2;201;185;088m", t4));
 	add_obj(board, create_obj(30, 49, 20, 10, 'X', "\033[38;2;201;185;088m", t3));
 	add_obj(board, create_obj(25, 25, 1, 1, 'X', "\033[38;2;201;185;088m", t2));
     add_obj(board, create_obj(0, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
@@ -57,8 +57,7 @@ int main(void)
 		clear_board();
 		//update_board(board);
 		//dislay_board(board);
-		size_t lena = display_raycast(board, 600, 150, 70);
-		printf("\n%zu", lena); 
+		display_raycast(board, 600, 150, 70); 
 		printf("\n%f", dt);
 		frame_limit(start);
 	}
