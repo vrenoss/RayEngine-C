@@ -5,6 +5,15 @@ int	init_input(t_input *in)
 	struct termios	new_term;
 
 	in->dpy = XOpenDisplay(NULL);
+	Screen  *scr = DefaultScreenOfDisplay(in->dpy);
+	in->center_x = scr->width / 2;
+	in->center_y = scr->height / 2;
+	in->mouse_dx = 0;
+	in->mouse_dy = 0;
+	XWarpPointer(in->dpy, None, DefaultRootWindow(in->dpy),
+		0, 0, 0, 0, in->center_x, in->center_y);
+	XFixesHideCursor(in->dpy, DefaultRootWindow(in->dpy));
+	XFlush(in->dpy);
 	if (!in->dpy)
 		return (0);
 	in->tty_ok = (tcgetattr(STDIN_FILENO, &in->old_term) == 0);
@@ -17,9 +26,30 @@ int	init_input(t_input *in)
 	return (1);
 }
 
-void	update_input(t_input *in)
+void    update_input(t_input *in)
 {
-	XQueryKeymap(in->dpy, in->keys);
+    Window          root_ret;
+    Window          child_ret;
+    int             x;
+    int             y;
+    int             win_x;
+    int             win_y;
+    unsigned int    mask;
+
+    XQueryKeymap(in->dpy, in->keys);
+    XQueryPointer(in->dpy, DefaultRootWindow(in->dpy),
+        &root_ret, &child_ret, &x, &y, &win_x, &win_y, &mask);
+    in->mouse_dx = x - in->center_x;
+    in->mouse_dy = y - in->center_y;
+    in->mouse_mask = mask;
+    XWarpPointer(in->dpy, None, DefaultRootWindow(in->dpy),
+        0, 0, 0, 0, in->center_x, in->center_y);
+    XFlush(in->dpy);
+}
+
+int is_button_down(t_input *in, unsigned int button_mask)
+{
+    return ((in->mouse_mask & button_mask) != 0);
 }
 
 int	is_key_down(t_input *in, KeySym ks)
@@ -40,5 +70,9 @@ void	close_input(t_input *in)
 		tcsetattr(STDIN_FILENO, TCSANOW, &in->old_term);
 	}
 	if (in->dpy)
+	{
+		XFixesShowCursor(in->dpy, DefaultRootWindow(in->dpy));
+		XFlush(in->dpy);
 		XCloseDisplay(in->dpy);
+	}
 }

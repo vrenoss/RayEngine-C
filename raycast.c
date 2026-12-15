@@ -127,8 +127,9 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
         return ;
     y = 0;
     while (y < screen_size)
+	{
         memcpy(buf + (y++ * row_len + nb_ray) * rgb_size, "\033[38;2;255;255;255m\n", rgb_size);
-
+	}
 	while (i < nb_ray)
 	{
 		ray_angle = angle * DEG_TO_RAD;

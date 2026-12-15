@@ -14,7 +14,7 @@ t_board  *create_board(size_t h, size_t w)
 	board->height = h;
 	board->width = w;
 	board->nb_objs = 0;
-	board->player = create_player(29, 29, 2 ,2, 0.33);
+	board->player = create_player(29, 29, 2 ,2, 0.2);
 	board->board = calloc(h, sizeof(char *));
 	if (!board->board)
 		return (NULL);

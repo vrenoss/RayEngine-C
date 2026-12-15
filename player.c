@@ -54,12 +54,33 @@ static int can_move(t_board *board, double x, double y)
 
 void move_player(t_board *board, double dx, double dy, double dt)
 {
-    t_player *p = board->player;
+    t_player    *p = board->player;
+    double      mx = dx * dt;
+    double      my = dy * dt;
+    double      dist;
+    int         steps;
+    int         i;
 
-    if (can_move(board, p->x + dx * dt, p->y))
-        p->x += dx * dt;
-    if (can_move(board, p->x, p->y + dy * dt))
-        p->y += dy * dt;
+    dist = fmax(fabs(mx), fabs(my));
+    steps = (int)ceil(dist / MAX_STEP);
+    if (steps < 1)
+        steps = 1;
+    mx /= steps;
+    my /= steps;
+    i = 0;
+    while (i < steps)
+    {
+        if (can_move(board, p->x + mx, p->y))
+            p->x += mx;
+        if (can_move(board, p->x, p->y + my))
+            p->y += my;
+        i++;
+    }
+}
+
+void    player_rotate(t_board *board, double angle)
+{
+    board->player->angle += angle;
 }
 
 void player_movement(t_board *board, int key, double dt)
@@ -67,11 +88,13 @@ void player_movement(t_board *board, int key, double dt)
     t_player *p = board->player;
 
     if (key == 'a')
-        p->angle -= p->rot_speed * dt;
+        move_player(board, cos(p->angle + 90 * DEG_TO_RAD) * p->speed, sin(p->angle + 90 * DEG_TO_RAD) * p->speed, -dt);
     if (key == 'd')
-        p->angle += p->rot_speed * dt;
+        move_player(board, cos(p->angle + 90 * DEG_TO_RAD) * p->speed, sin(p->angle + 90 * DEG_TO_RAD) * p->speed, dt);
     if (key == 'w')
         move_player(board, cos(p->angle) * p->speed, sin(p->angle) * p->speed, dt);
+    if (key == '"')
+        move_player(board, cos(p->angle) * p->speed * 2, sin(p->angle) * p->speed * 2, dt);
     if (key == 's')
         move_player(board, -cos(p->angle) * p->speed, -sin(p->angle) * p->speed, dt);
 }

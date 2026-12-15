@@ -3,20 +3,30 @@
 
 # include <X11/Xlib.h>
 # include <X11/keysym.h>
+# include <X11/extensions/Xfixes.h>
 # include <termios.h>
 # include <unistd.h>
 
 typedef struct s_input
 {
-	Display			*dpy;
-	struct termios	old_term;
-	char			keys[32];
-	int				tty_ok;
-}	t_input;
+    Display         *dpy;
+    char            keys[32];
+    struct termios  old_term;
+    int             tty_ok;
+    int             mouse_x;
+    int             mouse_y;
+	int     mouse_dx;
+	int     mouse_dy;
+	int     center_x;
+	int     center_y;
+    unsigned int    mouse_mask;
+}   t_input;
 
 int		init_input(t_input *in);
 void	update_input(t_input *in);
 int		is_key_down(t_input *in, KeySym ks);
 void	close_input(t_input *in);
+
+# define SENSITIVITY 0.001
 
 #endif

@@ -9,27 +9,34 @@
  
 int main(void)
 {
-    int key;
 	t_input	in;
-    int border = 5;
-	double dt;
-    struct timespec start;
+	double 	dt;
+	int		fov = FOV;
+    struct	timespec start;
     t_board *board = create_board(200, 200);
 	if (!init_input(&in))
 		return (1);
 	t_texture *t1 = load_texture("textures/test3.tt");
-	t_texture *t2 = load_texture("textures/test.tt");
+	t_texture *t2 = load_texture("textures/post.tt");
 	t_texture *t3 = load_texture("textures/torpi.tt");
-	t_texture *t4 = load_texture("textures/sahur.tt");
+	t_texture *t4 = load_texture("textures/wall.tt");
  
     if (!board)
         return (1);
  
-    add_obj(board, create_obj(0, 0, 50, 1, 'X', "\033[38;2;201;185;088m", t1));
-    add_obj(board, create_obj(0, 49, 20, 10, 'X', "\033[38;2;201;185;088m", t4));
-	add_obj(board, create_obj(30, 49, 20, 10, 'X', "\033[38;2;201;185;088m", t3));
+    add_obj(board, create_obj(0, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(7, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(14, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(21, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(28, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(35, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(42, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(49, 0, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+    add_obj(board, create_obj(0, 49, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(7, 49, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(14, 49, 7, 7, 'X', "\033[38;2;201;185;088m", t4));
+	add_obj(board, create_obj(30, 49, 20, 7, 'X', "\033[38;2;201;185;088m", t3));
 	add_obj(board, create_obj(25, 25, 1, 1, 'X', "\033[38;2;201;185;088m", t2));
-    add_obj(board, create_obj(0, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
     add_obj(board, create_obj(49, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
 	while(1)
 	{
@@ -40,7 +47,13 @@ int main(void)
 			break ;
 		if (is_key_down(&in, XK_w))
 		{
-			player_movement(board, 'w', dt);
+			if (is_key_down(&in, XK_Shift_L))
+			{
+				fov *= 1.2;
+				player_movement(board, '"', dt);
+			}
+			else
+				player_movement(board, 'w', dt);
 		}
 		if (is_key_down(&in, XK_s))
 		{
@@ -54,10 +67,13 @@ int main(void)
 		{
 			player_movement(board, 'd', dt);
 		}
+		if (in.mouse_dx != 0)
+			player_rotate(board, in.mouse_dx * SENSITIVITY);
 		clear_board();
-		//update_board(board);
+		update_board(board);
 		//dislay_board(board);
-		display_raycast(board, 600, 150, 70); 
+		display_raycast(board, 600, 150, fov);
+		fov = FOV;
 		printf("\n%f", dt);
 		frame_limit(start);
 	}
