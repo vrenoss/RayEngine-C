@@ -17,7 +17,8 @@ t_obj  *create_obj(size_t y, size_t x, size_t h, size_t w, char c, char *color, 
 	return (obj);
 }
 
-t_obj	*in_obj(size_t x, size_t y, t_obj *obj)
+
+inline t_obj	*in_obj(size_t x, size_t y, t_obj *obj)
 {
 	if ((x >= obj->x) && (x <= obj->x + obj->width - 1) && (y >= obj->y) && (y <= obj->y + obj->height - 1))
 		return (obj);

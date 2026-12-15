@@ -5,7 +5,7 @@
 #include <unistd.h>
 #include <ctype.h>
 
-int inser(char *str, const char *insert, int position)
+static int inser(char *str, const char *insert, int position)
 {
     int len = strlen(str);
     int lenInsert = strlen(insert);
@@ -17,7 +17,7 @@ int inser(char *str, const char *insert, int position)
     return position + lenInsert;
 }
 
-char *get_num(char *str, int cell, int k, char *num_str)
+static char *get_num(char *str, int cell, int k, char *num_str)
 {
     int i = 0;
     int group = 0;
@@ -46,7 +46,7 @@ char *get_num(char *str, int cell, int k, char *num_str)
     return (num_str);
 }
 
-t_texture *str_texture(char tex_str[][MAX_TW], int h)
+static t_texture *str_texture(char tex_str[][MAX_TW], int h)
 {
     t_texture   *texture;
     int         i = 0;
@@ -110,10 +110,6 @@ t_texture *load_texture(char *file_name)
         i++;
     }
     fclose(fichier);
-    for (int j = 0; j < i; j++)
-    {
-        printf("%s\n", tex_str[j]);
-    }
     texture = str_texture(tex_str, i);
     return texture;
 }

@@ -34,10 +34,10 @@ void		add_obj(t_board *board, t_obj *obj);
 t_board 	*create_board(size_t h, size_t w);
 
 t_player	*create_player(double y, double x, size_t h, size_t w, double speed);
-void		player_movement(t_board *board, int key);
+void		player_movement(t_board *board, int key, double dt);
 
 t_ray	*raycast(t_board *board, double angle);
-void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);
+size_t    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);
 
 int		get_key(void);
 

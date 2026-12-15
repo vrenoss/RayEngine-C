@@ -52,26 +52,26 @@ static int can_move(t_board *board, double x, double y)
     return (1);
 }
 
-void move_player(t_board *board, double dx, double dy)
+void move_player(t_board *board, double dx, double dy, double dt)
 {
     t_player *p = board->player;
 
-    if (can_move(board, p->x + dx, p->y))
-        p->x += dx;
-    if (can_move(board, p->x, p->y + dy))
-        p->y += dy;
+    if (can_move(board, p->x + dx * dt, p->y))
+        p->x += dx * dt;
+    if (can_move(board, p->x, p->y + dy * dt))
+        p->y += dy * dt;
 }
 
-void player_movement(t_board *board, int key)
+void player_movement(t_board *board, int key, double dt)
 {
     t_player *p = board->player;
 
     if (key == 'a')
-        p->angle -= p->rot_speed;
+        p->angle -= p->rot_speed * dt;
     if (key == 'd')
-        p->angle += p->rot_speed;
+        p->angle += p->rot_speed * dt;
     if (key == 'w')
-        move_player(board, cos(p->angle) * p->speed, sin(p->angle) * p->speed);
+        move_player(board, cos(p->angle) * p->speed, sin(p->angle) * p->speed, dt);
     if (key == 's')
-        move_player(board, -cos(p->angle) * p->speed, -sin(p->angle) * p->speed);
+        move_player(board, -cos(p->angle) * p->speed, -sin(p->angle) * p->speed, dt);
 }
