@@ -1,5 +1,6 @@
 #include "test.h"
 #include "obj.h"
+#include "mob.h"
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -14,6 +15,7 @@ t_board  *create_board(size_t h, size_t w)
 	board->height = h;
 	board->width = w;
 	board->nb_objs = 0;
+	board->nb_mobs = 0;
 	board->player = create_player(29, 29, 2 ,2, 0.2);
 	board->board = calloc(h, sizeof(char *));
 	if (!board->board)
@@ -34,6 +36,7 @@ t_board  *create_board(size_t h, size_t w)
 		i++;
 	}
 	board->objs = calloc(MAX_OBJ, sizeof(t_obj *));
+	board->mobs = calloc(MAX_MOB, sizeof(t_mob *));
 	return (board);
 }
 

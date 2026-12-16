@@ -3,6 +3,7 @@
 #include "obj.h"
 #include "frame_limiter.h"
 #include "input.h"
+#include "fov.h"
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,8 +12,9 @@ int main(void)
 {
 	t_input	in;
 	double 	dt;
-	int		fov = FOV;
     struct	timespec start;
+	t_fov *fov = create_fov();
+
     t_board *board = create_board(200, 200);
 	if (!init_input(&in))
 		return (1);
@@ -38,6 +40,8 @@ int main(void)
 	add_obj(board, create_obj(30, 49, 20, 7, 'X', "\033[38;2;201;185;088m", t3));
 	add_obj(board, create_obj(25, 25, 1, 1, 'X', "\033[38;2;201;185;088m", t2));
     add_obj(board, create_obj(49, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
+
+	add_mob(board, create_mob(15, 15, 3, 3, "\033[38;2;201;185;088m", NULL));
 	while(1)
 	{
 		dt = get_delta_time();
@@ -45,16 +49,18 @@ int main(void)
 		update_input(&in);
 		if (is_key_down(&in, XK_Escape))
 			break ;
-		if (is_key_down(&in, XK_w))
+		if (is_key_down(&in, XK_w) && (is_key_down(&in, XK_Shift_L)))
 		{
-			if (is_key_down(&in, XK_Shift_L))
-			{
-				fov *= 1.2;
-				player_movement(board, '"', dt);
-			}
-			else
-				player_movement(board, 'w', dt);
+			sprint_fov(fov);
+			player_movement(board, '"', dt);
 		}
+		else if (is_key_down(&in, XK_w))
+		{
+			normal_fov(fov);
+			player_movement(board, 'w', dt);
+		}
+		else
+			normal_fov(fov);
 		if (is_key_down(&in, XK_s))
 		{
 			player_movement(board, 's', dt);
@@ -72,8 +78,7 @@ int main(void)
 		clear_board();
 		update_board(board);
 		//dislay_board(board);
-		display_raycast(board, 600, 150, fov);
-		fov = FOV;
+		display_raycast(board, 600, 150, fov->fov);
 		printf("\n%f", dt);
 		frame_limit(start);
 	}

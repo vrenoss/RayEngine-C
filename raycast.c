@@ -1,5 +1,6 @@
 #include "test.h"
 #include "obj.h"
+#include "mob.h"
 #include "raycast.h"
 #include <unistd.h>
 #include <stdlib.h>
@@ -16,6 +17,8 @@ static t_ray *setup_default(void)
     ray->charset = "@%#*+=-:. ";
     ray->charset_size = strlen(ray->charset);
     ray->obj = NULL;
+    ray->mobs = malloc(MAX_MOB * sizeof(t_mob));
+    ray->nb_mobs = 0;
     return (ray);
 }
 
@@ -43,6 +46,16 @@ t_ray *raycast(t_board *board, double angle)
             {
                 ray->obj = board->objs[i];
                 return (ray);
+            }
+            i++;
+        }
+        i = 0;
+        while (i < board->nb_mobs)
+        {
+            if (in_mob(ray->x, ray->y, board->mobs[i]))
+            {
+                add_mob_ray(ray, board->mobs[i]);
+                break ;
             }
             i++;
         }
