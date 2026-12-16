@@ -1,29 +1,34 @@
 #include "input.h"
 
-int	init_input(t_input *in)
+int init_input(t_input *in)
 {
-	struct termios	new_term;
+    struct termios new_term;
+    Screen *scr;
 
-	in->dpy = XOpenDisplay(NULL);
-	Screen  *scr = DefaultScreenOfDisplay(in->dpy);
-	in->center_x = scr->width / 2;
-	in->center_y = scr->height / 2;
-	in->mouse_dx = 0;
-	in->mouse_dy = 0;
-	XWarpPointer(in->dpy, None, DefaultRootWindow(in->dpy),
-		0, 0, 0, 0, in->center_x, in->center_y);
-	XFixesHideCursor(in->dpy, DefaultRootWindow(in->dpy));
-	XFlush(in->dpy);
-	if (!in->dpy)
-		return (0);
-	in->tty_ok = (tcgetattr(STDIN_FILENO, &in->old_term) == 0);
-	if (in->tty_ok)
-	{
-		new_term = in->old_term;
-		new_term.c_lflag &= ~(ICANON | ECHO);
-		tcsetattr(STDIN_FILENO, TCSANOW, &new_term);
-	}
-	return (1);
+    in->dpy = XOpenDisplay(NULL);
+    if (!in->dpy)
+        return (0);
+
+    scr = DefaultScreenOfDisplay(in->dpy);
+    in->center_x = scr->width / 2;
+    in->center_y = scr->height / 2;
+    in->mouse_dx = 0;
+    in->mouse_dy = 0;
+
+    in->tty_ok = (tcgetattr(STDIN_FILENO, &in->old_term) == 0);
+    if (in->tty_ok)
+    {
+        new_term = in->old_term;
+        new_term.c_lflag &= ~(ICANON | ECHO);
+        tcsetattr(STDIN_FILENO, TCSANOW, &new_term);
+    }
+
+    XWarpPointer(in->dpy, None, DefaultRootWindow(in->dpy),
+        0, 0, 0, 0, in->center_x, in->center_y);
+    XFixesHideCursor(in->dpy, DefaultRootWindow(in->dpy));
+    XFlush(in->dpy);
+
+    return (1);
 }
 
 void    update_input(t_input *in)

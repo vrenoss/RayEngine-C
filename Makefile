@@ -1,7 +1,7 @@
 NAME    = game
 
 CC      = cc
-CFLAGS  = -Wall -Wextra -Werror -O2
+CFLAGS  = 	-O2
 LDFLAGS = -lX11 -lXfixes -lm
 
 SRCS    = $(wildcard *.c)

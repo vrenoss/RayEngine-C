@@ -79,29 +79,29 @@ static size_t   compress_256(char *buf, size_t len)
     size_t  w = 0;
     int     last = -1;
     int     cur;
+    char    c;
     char    *p;
 
     while (r < len)
     {
         p = buf + r;
-        if (p[19] == '\n')
+        c = p[11];
+        if (c == '\n')
         {
             memcpy(buf + w, "\033[K\n", 4);
             w += 4;
         }
         else
         {
-            cur = 16 + 36 * (((p[7] - '0') * 100 + (p[8] - '0') * 10 + (p[9] - '0')) * 6 / 256)
-                     + 6 * (((p[11] - '0') * 100 + (p[12] - '0') * 10 + (p[13] - '0')) * 6 / 256)
-                     + (((p[15] - '0') * 100 + (p[16] - '0') * 10 + (p[17] - '0')) * 6 / 256);
-            if (p[19] != ' ' && cur != last)
+            cur = (p[7] - '0') * 100 + (p[8] - '0') * 10 + (p[9] - '0');
+            if (c != ' ' && cur != last)
             {
                 last = cur;
                 w += snprintf(buf + w, 12, "\033[38;5;%dm", cur);
             }
-            buf[w++] = p[19];
+            buf[w++] = c;
         }
-        r += 20;
+        r += 12;
     }
     return (w);
 }
@@ -119,8 +119,8 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
     t_ray   *ray;
     char    *buf;
     char    c;
-    int     rgb_size = 20;
-    char    rgb[20];
+    int     rgb_size = 12;
+    char    rgb[12];
 
     buf = malloc(total * rgb_size);
     if (!buf)
@@ -128,7 +128,7 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
     y = 0;
     while (y < screen_size)
 	{
-        memcpy(buf + (y++ * row_len + nb_ray) * rgb_size, "\033[38;2;255;255;255m\n", rgb_size);
+        memcpy(buf + (y++ * row_len + nb_ray) * rgb_size, "\033[38;5;231m\n", rgb_size);
 	}
 	while (i < nb_ray)
 	{
@@ -142,8 +142,8 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
 		if (ray->obj && ray->obj->color)
 			memcpy(rgb, ray->obj->color, rgb_size - 1);
 		else
-			memcpy(rgb, "\033[38;2;255;255;255m", rgb_size - 1);
-		rgb[19] = c;
+			memcpy(rgb, "\033[38;5;231m", rgb_size - 1);
+		rgb[11] = c;
 
 		int use_tex = (ray->obj && ray->obj->texture && half > 0
 			&& (int)(ray->dist / MAX_DIST * 10) < TEXTURE_DIST);
@@ -162,7 +162,7 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
 				memcpy(buf + (y * row_len + i) * rgb_size, rgb, rgb_size);
 			}
 			else
-				memcpy(buf + (y * row_len + i) * rgb_size, "\033[38;2;255;255;255m ", rgb_size);
+				memcpy(buf + (y * row_len + i) * rgb_size, "\033[38;5;231m ", rgb_size);
 		}
 		y = screen_size / 2;
 		while (y < screen_size)
@@ -174,7 +174,7 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
 				memcpy(buf + (y * row_len + i) * rgb_size, rgb, rgb_size);
 			}
 			else
-				memcpy(buf + (y * row_len + i) * rgb_size, "\033[38;2;255;255;255m_", rgb_size);
+				memcpy(buf + (y * row_len + i) * rgb_size, "\033[38;5;231m_", rgb_size);
 			y++;
 		}
 		angle += fov / nb_ray;

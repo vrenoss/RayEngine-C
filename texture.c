@@ -46,13 +46,21 @@ static char *get_num(char *str, int cell, int k, char *num_str)
     return (num_str);
 }
 
+static int to_256(char *str, int cell, char *num_str)
+{
+    int r = atoi(get_num(str, cell, 0, num_str));
+    int g = atoi(get_num(str, cell, 1, num_str));
+    int b = atoi(get_num(str, cell, 2, num_str));
+
+    return (16 + 36 * (r * 6 / 256) + 6 * (g * 6 / 256) + (b * 6 / 256));
+}
+
 static t_texture *str_texture(char tex_str[][MAX_TW], int h)
 {
     t_texture   *texture;
     int         i = 0;
     int         j = 0;
-    int         k = 0;
-    int         last;
+    int         idx;
     char        num_str[4];
 
     texture = malloc(sizeof(t_texture));
@@ -74,16 +82,11 @@ static t_texture *str_texture(char tex_str[][MAX_TW], int h)
         j = 0;
         while (j < texture->x)
         {
-            texture->texture[i][j] = malloc(32);
-            strcpy(texture->texture[i][j], "\033[38;2;;;m");
-            last = 7;
-            k = 0;
-            while (k < 3)
-            {
-                last = inser(texture->texture[i][j],
-                             get_num(tex_str[i], j, k, num_str), last) + 1;
-                k++;
-            }
+            texture->texture[i][j] = malloc(12);
+            strcpy(texture->texture[i][j], "\033[38;5;m");
+            idx = to_256(tex_str[i], j, num_str);
+            snprintf(num_str, 4, "%03d", idx);
+            inser(texture->texture[i][j], num_str, 7);
             j++;
         }
         i++;

@@ -18,8 +18,8 @@ int main(void)
 		return (1);
 	t_texture *t1 = load_texture("textures/test3.tt");
 	t_texture *t2 = load_texture("textures/post.tt");
-	t_texture *t3 = load_texture("textures/torpi.tt");
-	t_texture *t4 = load_texture("textures/wall.tt");
+	t_texture *t3 = load_texture("textures/sahur.tt");
+	t_texture *t4 = load_texture("textures/MOAU.tt");
  
     if (!board)
         return (1);
