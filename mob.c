@@ -18,17 +18,103 @@ t_mob *create_mob(double x, double y, double size, double speed, size_t h, size_
     return (mob);
 }
 
-void follow(t_mob *mob, t_player *player, double dt)
+static int can_move_mob(t_board *board, t_mob *mob,double x,double y)
 {
-    double dx = player->x - mob->x;
-    double dy = player->y - mob->y;
-    double d = hypot(dx, dy);
+    size_t  i;
+    size_t  px;
+    size_t  py;
+    int     cx;
+    int     cy;
 
-    if (d <= mob->speed)
-        return;
-    mob->x += dx / d * mob->speed * dt;
-    mob->y += dy / d * mob->speed * dt;
+    if (x < 0 || y < 0
+        || x + mob->width > board->width
+        || y + mob->height > board->height)
+        return (0);
+    py = 0;
+    while (py < mob->height)
+    {
+        px = 0;
+        while (px < mob->width)
+        {
+            cx = (int)x + px;
+            cy = (int)y + py;
+            i = 0;
+            while (i < board->nb_objs)
+            {
+                if (in_obj(cx, cy, board->objs[i]))
+                    return (0);
+                i++;
+            }
+            px++;
+        }
+        py++;
+    }
+    return (1);
 }
+
+static double distance_squared(double x1, double y1, double x2, double y2)
+{
+    double dx = x1 - x2;
+    double dy = y1 - y2;
+
+    return (dx * dx + dy * dy);
+}
+
+void follow(t_board *board, double dt)
+{
+    int i;
+    int d;
+    int best;
+    double min;
+    double nx;
+    double ny;
+    double dist;
+    double speed;
+	static const int dx[4] = {1, 0, -1, 0};
+	static const int dy[4] = {0, 1, 0, -1};
+
+    i = 0;
+    while (i < board->nb_mobs)
+    {
+        best = -1;
+        min = distance_squared(
+            board->mobs[i]->x,
+            board->mobs[i]->y,
+            board->player->x,
+            board->player->y
+        );
+        d = 0;
+        while (d < 4)
+        {
+            speed = board->mobs[i]->speed * dt;
+            nx = board->mobs[i]->x + dx[d] * speed;
+            ny = board->mobs[i]->y + dy[d] * speed;
+
+            if (can_move_mob(board, board->mobs[i], nx, ny))
+            {
+                dist = distance_squared(
+                    nx, ny,
+                    board->player->x,
+                    board->player->y
+                );
+
+                if (dist < min)
+                {
+                    min = dist;
+                    best = d;
+                }
+            }
+            d++;
+        }
+        if (best != -1)
+        {
+            board->mobs[i]->x += dx[best] * speed;
+            board->mobs[i]->y += dy[best] * speed;
+        }
+        i++;
+    }
+}
+
 
 void	add_mob(t_board *board, t_mob *mob)
 {

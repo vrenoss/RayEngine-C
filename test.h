@@ -29,6 +29,7 @@ void		add_obj(t_board *board, t_obj *obj);
 void	    add_mob(t_board *board, t_mob *mob);
 void    	free_board(t_board *board);
 t_board 	*create_board(size_t h, size_t w);
+void	follow(t_board *board, double dt);
 
 t_ray	*raycast(t_board *board, double angle);
 void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);

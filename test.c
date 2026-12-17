@@ -80,9 +80,7 @@ int main(void)
 		if (in.mouse_dx != 0)
 			player_rotate(board, in.mouse_dx * SENSITIVITY);
 		clear_board();
-		follow(board->mobs[0], board->player, dt);
-		follow(board->mobs[1], board->player, dt);
-		follow(board->mobs[2], board->player, dt);
+		follow(board, dt);
 		update_board(board);
 		//dislay_board(board);
 		display_raycast(board, 600, 150, fov->fov);
