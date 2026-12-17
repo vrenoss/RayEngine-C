@@ -204,7 +204,7 @@ void	display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov
 		else
 			memcpy(rgb_mob, "\033[38;5;231m", rgb_size - 1);
 		rgb[11] = c;
-		rgb_mob[11] = c;
+		rgb_mob[11] = '*';
 		use_tex = (ray->obj && ray->obj->texture && half > 0
 			&& (int)(ray->dist / MAX_DIST * 10) < TEXTURE_DIST);
 		col = 0;

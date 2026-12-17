@@ -21,7 +21,7 @@ int main(void)
 		return (1);
 	t_texture *t1 = load_texture("textures/test3.tt");
 	t_texture *t2 = load_texture("textures/post.tt");
-	t_texture *t5 = load_texture("textures/wall.tt");
+	t_texture *t5 = load_texture("textures/kanye.tt");
 	t_texture *t3 = load_texture("textures/wall.tt");
 	t_texture *t4 = load_texture("textures/wall.tt");
  
@@ -43,9 +43,9 @@ int main(void)
 	add_obj(board, create_obj(25, 25, 1, 1, 'X', "\033[38;2;201;185;088m", t2));
     add_obj(board, create_obj(49, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
 
-	add_mob(board, create_mob(15, 15, 0.7, 0.1, 3, 3, "\033[38;2;201;185;088m", t5));
-	add_mob(board, create_mob(26, 100, 0.7, 0.12, 3, 3, "\033[38;2;201;185;088m", t5));
-	add_mob(board, create_mob(57, 67, 0.7, 0.17, 3, 3, "\033[38;2;201;185;088m", t5));
+	add_mob(board, create_mob(15, 15, 1, 0.1, 5, 5, "\033[38;2;201;185;088m", t5));
+	add_mob(board, create_mob(26, 100, 1, 0.12, 5, 5, "\033[38;2;201;185;088m", t5));
+	add_mob(board, create_mob(57, 67, 1, 0.17, 5, 5, "\033[38;2;201;185;088m", t5));
 	while(1)
 	{
 		dt = get_delta_time();
