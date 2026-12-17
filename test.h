@@ -6,17 +6,9 @@
 #include "raycast.h"
 #include "obj.h"
 #include "mob.h"
+#include "player.h"
 
-typedef struct s_player
-{
-    double  x;
-    double  y;
-    double  angle;
-    double  speed;
-    double  rot_speed;
-    size_t  width;
-    size_t  height;
-}   t_player;
+
 
 typedef struct s_board
 {
@@ -35,14 +27,14 @@ void		dislay_board(t_board *board);
 void		clear_board();
 void		add_obj(t_board *board, t_obj *obj);
 void	    add_mob(t_board *board, t_mob *mob);
+void    	free_board(t_board *board);
 t_board 	*create_board(size_t h, size_t w);
-
-t_player	*create_player(double y, double x, size_t h, size_t w, double speed);
-void		player_movement(t_board *board, int key, double dt);
-void		player_rotate(t_board *board, double angle);
 
 t_ray	*raycast(t_board *board, double angle);
 void    display_raycast(t_board *board, size_t nb_ray, size_t screen_h , double fov);
+
+void		player_movement(t_board *board, int key, double dt);
+void		player_rotate(t_board *board, double angle);
 
 int		get_key(void);
 

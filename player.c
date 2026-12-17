@@ -1,5 +1,6 @@
 #include "test.h"
 #include "obj.h"
+#include "player.h"
 #include <stdlib.h>
 
 t_player *create_player(double y, double x, size_t h, size_t w, double speed)

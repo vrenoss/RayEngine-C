@@ -1,4 +1,4 @@
-NAME    = game
+NAME    = rayEngine
 
 CC      = cc
 CFLAGS  = 	-O2

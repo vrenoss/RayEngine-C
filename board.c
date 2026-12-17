@@ -1,3 +1,4 @@
+#include "player.h"
 #include "test.h"
 #include "obj.h"
 #include "mob.h"
@@ -110,4 +111,26 @@ void	update_board(t_board *board)
 void    clear_board(void)
 {
     write(1, "\033[H\033[3J", 7);
+}
+
+void    free_board(t_board *board)
+{
+    size_t  i;
+
+    if (!board)
+        return ;
+    i = 0;
+    while (board->board && i < board->height)
+        free(board->board[i++]);
+    free(board->board);
+    i = 0;
+    while (board->objs && i < board->nb_objs)
+        free(board->objs[i++]);
+    free(board->objs);
+    i = 0;
+    while (board->mobs && i < board->nb_mobs)
+        free(board->mobs[i++]);
+    free(board->mobs);
+    free(board->player);
+    free(board);
 }
