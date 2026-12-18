@@ -6,7 +6,7 @@ t_fov *create_fov()
     t_fov *fov = malloc(sizeof(t_fov));
     fov->fov = FOV;
     fov->vel = 0;
-    fov->sprint_fov = FOV * 1.25;
+    fov->sprint_fov = FOV * 1.2;
     return (fov);
 }
 

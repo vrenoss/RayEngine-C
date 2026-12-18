@@ -1,3 +1,7 @@
+/**
+ * @file board.c manage the creation of the board
+ */
+
 #include "player.h"
 #include "test.h"
 #include "obj.h"
@@ -5,6 +9,15 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+/**
+ * @brief Create a board object
+ * 
+ * @param h height of the board
+ * @param w width of the board
+ * 
+ * @return Board object
+ * @warning The board must be freed at the end of the program. Eg: with free_board()
+ */
 t_board  *create_board(size_t h, size_t w)
 {
 	size_t	i = 0;
@@ -17,7 +30,7 @@ t_board  *create_board(size_t h, size_t w)
 	board->width = w;
 	board->nb_objs = 0;
 	board->nb_mobs = 0;
-	board->player = create_player(29, 29, 2 ,2, 0.2);
+	board->player = create_player(29, 29, 3 ,3, 0.2);
 	board->board = calloc(h, sizeof(char *));
 	if (!board->board)
 		return (NULL);

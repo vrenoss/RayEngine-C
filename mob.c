@@ -1,20 +1,25 @@
 #include <stdlib.h>
 #include <math.h>
+#include <string.h>
 #include "mob.h"
 #include "test.h"
 
-t_mob *create_mob(double x, double y, double size, double speed, size_t h, size_t w, char *color, t_texture *texture)
+t_mob *create_mob(double x, double y, double size, double speed, size_t h, size_t w, char *color, t_texture *texture, char *type)
 {
+	static size_t id = 0;
+	id++;
     t_mob *mob = malloc(sizeof(t_mob));
 	mob->x = x;
 	mob->y = y;
 	mob->dist = 0.01;
 	mob->size = size;
+	mob->id = id;
 	mob->speed = speed;
 	mob->height = h;
 	mob->width = w;
 	mob->color = color;
 	mob->texture = texture;
+	mob->type = type;
     return (mob);
 }
 
@@ -70,48 +75,51 @@ void follow(t_board *board, double dt)
     double ny;
     double dist;
     double speed;
-	static const int dx[4] = {1, 0, -1, 0};
-	static const int dy[4] = {0, 1, 0, -1};
+	static const int dx[8] = {1, 0, -1, 0, 1, -1, 1, -1};
+	static const int dy[8] = {0, 1, 0, -1, 1, 1, -1, -1};
 
     i = 0;
     while (i < board->nb_mobs)
     {
-        best = -1;
-        min = distance_squared(
-            board->mobs[i]->x,
-            board->mobs[i]->y,
-            board->player->x,
-            board->player->y
-        );
-        d = 0;
-        while (d < 4)
-        {
-            speed = board->mobs[i]->speed * dt;
-            nx = board->mobs[i]->x + dx[d] * speed;
-            ny = board->mobs[i]->y + dy[d] * speed;
+		if (strcmp("enemy", board->mobs[i]->type) == 0)
+		{
+			best = -1;
+			min = distance_squared(
+				board->mobs[i]->x,
+				board->mobs[i]->y,
+				board->player->x,
+				board->player->y
+			);
+			d = 0;
+			while (d < 8)
+			{
+				speed = board->mobs[i]->speed * dt;
+				nx = board->mobs[i]->x + dx[d] * speed;
+				ny = board->mobs[i]->y + dy[d] * speed;
 
-            if (can_move_mob(board, board->mobs[i], nx, ny))
-            {
-                dist = distance_squared(
-                    nx, ny,
-                    board->player->x,
-                    board->player->y
-                );
+				if (can_move_mob(board, board->mobs[i], nx, ny))
+				{
+					dist = distance_squared(
+						nx, ny,
+						board->player->x,
+						board->player->y
+					);
 
-                if (dist < min)
-                {
-                    min = dist;
-                    best = d;
-                }
-            }
-            d++;
-        }
-        if (best != -1)
-        {
-            board->mobs[i]->x += dx[best] * speed;
-            board->mobs[i]->y += dy[best] * speed;
-        }
-        i++;
+					if (dist < min)
+					{
+						min = dist;
+						best = d;
+					}
+				}
+				d++;
+			}
+			if (best != -1)
+			{
+				board->mobs[i]->x += dx[best] * speed;
+				board->mobs[i]->y += dy[best] * speed;
+			}
+			i++;
+		}
     }
 }
 
@@ -132,6 +140,36 @@ void	add_mob_ray(t_ray *ray, t_mob *mob)
 	ray->nb_mobs++;
 }
 
+void del_mob(t_mob **tab, size_t *n, size_t id)
+{
+    size_t i = 0;
+
+    while (i < *n && tab[i]->id != id)
+        i++;
+
+    if (i < *n)
+    {
+        free(tab[i]);
+
+        while (i < *n - 1)
+        {
+            tab[i] = tab[i + 1];
+            i++;
+        }
+        (*n)--;
+        tab[*n] = NULL;
+    }
+}
+
+/**
+ * @brief check if the pos (x ; y) is in mob's hitbox
+ * 
+ * @param x x pos checked
+ * @param y y pos checked
+ * @param mob checked mob collision
+ * 
+ * @retval mob if collision is true else NULL
+ */
 t_mob	*in_mob(double x, double y, t_mob *mob)
 {
 	if ((x >= mob->x) && (x <= mob->x + mob->width - 1) && (y >= mob->y) && (y <= mob->y + mob->height - 1))

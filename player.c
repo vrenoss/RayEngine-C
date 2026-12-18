@@ -1,8 +1,20 @@
 #include "test.h"
 #include "obj.h"
+#include "mob.h"
 #include "player.h"
 #include <stdlib.h>
 
+/**
+ * @brief Create a player object
+ * 
+ * @param y y position of player
+ * @param x x position of player
+ * @param h height of player's hitbox
+ * @param w width of player's hitbox
+ * @param speed deplacement speed of player
+ * 
+ * @return Player object
+ */
 t_player *create_player(double y, double x, size_t h, size_t w, double speed)
 {
     t_player *player = malloc(sizeof(t_player));
@@ -98,4 +110,15 @@ void player_movement(t_board *board, int key, double dt)
         move_player(board, cos(p->angle) * p->speed * 2, sin(p->angle) * p->speed * 2, dt);
     if (key == 's')
         move_player(board, -cos(p->angle) * p->speed, -sin(p->angle) * p->speed, dt);
+}
+
+void shoot(t_board *board)
+{
+    t_ray *ray = raycast(board, 0);
+
+    if (!ray)
+        return ;
+    if (ray->nb_mobs > 0)
+        del_mob(board->mobs, &board->nb_mobs, ray->mobs[0]->id);
+    free_ray(ray);
 }

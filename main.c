@@ -43,9 +43,9 @@ int main(void)
 	add_obj(board, create_obj(25, 25, 1, 1, 'X', "\033[38;2;201;185;088m", t2));
     add_obj(board, create_obj(49, 1, 1, 48, 'X', "\033[38;2;201;185;088m", t1));
 
-	add_mob(board, create_mob(15, 15, 1, 0.1, 5, 5, "\033[38;2;201;185;088m", t5));
-	add_mob(board, create_mob(26, 100, 1, 0.12, 5, 5, "\033[38;2;201;185;088m", t5));
-	add_mob(board, create_mob(57, 67, 1, 0.17, 5, 5, "\033[38;2;201;185;088m", t5));
+	add_mob(board, create_mob(15, 15, 0.5, 0.1, 2, 2, "\033[38;2;201;185;088m", t5, "enemy"));
+	add_mob(board, create_mob(26, 100, 0.5, 0.12, 2, 2, "\033[38;2;201;185;088m", t5, "enemy"));
+	add_mob(board, create_mob(57, 67, 0.5, 0.17, 2, 2, "\033[38;2;201;185;088m", t5, "enemy"));
 	while(1)
 	{
 		dt = get_delta_time();
@@ -66,17 +66,13 @@ int main(void)
 		else
 			normal_fov(fov);
 		if (is_key_down(&in, XK_s))
-		{
 			player_movement(board, 's', dt);
-		}
 		if (is_key_down(&in, XK_a))
-		{
 			player_movement(board, 'a', dt);
-		}
 		if (is_key_down(&in, XK_d))
-		{
 			player_movement(board, 'd', dt);
-		}
+		if (is_button_down(&in, Button1Mask))
+			shoot(board);
 		if (in.mouse_dx != 0)
 			player_rotate(board, in.mouse_dx * SENSITIVITY);
 		clear_board();
@@ -95,4 +91,4 @@ int main(void)
 	free_board(board);
 	free(fov);
 	return (0);
-}	
+}

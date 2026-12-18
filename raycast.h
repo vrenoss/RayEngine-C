@@ -18,5 +18,6 @@ typedef struct s_ray
 }   t_ray;
 
 void	add_mob_ray(t_ray *ray, t_mob *mob);
+void	free_ray(t_ray *ray);
 
 # endif

@@ -17,12 +17,12 @@ static t_ray *setup_default(void)
     ray->charset = "@%#*+=-:. ";
     ray->charset_size = strlen(ray->charset);
     ray->obj = NULL;
-    ray->mobs = malloc(MAX_MOB * sizeof(t_mob));
+    ray->mobs = malloc(MAX_MOB * sizeof(t_mob *));
     ray->nb_mobs = 0;
     return (ray);
 }
 
-static void free_ray(t_ray *ray)
+void free_ray(t_ray *ray)
 {
     if (!ray)
         return ;

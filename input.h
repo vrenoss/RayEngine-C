@@ -15,17 +15,21 @@ typedef struct s_input
     int             tty_ok;
     int             mouse_x;
     int             mouse_y;
-	int     mouse_dx;
-	int     mouse_dy;
-	int     center_x;
-	int     center_y;
+    int             mouse_dx;
+    int             mouse_dy;
+    int             center_x;
+    int             center_y;
     unsigned int    mouse_mask;
+    unsigned int    prev_mask;
 }   t_input;
 
-int		init_input(t_input *in);
-void	update_input(t_input *in);
-int		is_key_down(t_input *in, KeySym ks);
-void	close_input(t_input *in);
+int     init_input(t_input *in);
+void    update_input(t_input *in);
+int     is_key_down(t_input *in, KeySym ks);
+int     is_button_down(t_input *in, unsigned int button_mask);
+int     is_button_pressed(t_input *in, unsigned int button_mask);
+void    close_input(t_input *in);
+int     get_key(void);
 
 # define SENSITIVITY 0.001
 
